@@ -55,7 +55,7 @@ All datasets follow y = 3·x1 + 2·x2 with no noise. They are synthetic, generat
 | `narrow_k100.csv` | 100 | `data/` |
 | `synthetic_k300.csv` | 300 | `notebooks/varuna_final_work/datasets_for_review/` |
 
-`data/dataset_manifest.json` has the details (seed, loss, checksums) for the original three datasets. `notebooks/varuna_final_work/generate_datasets.py` creates all six.
+`notebooks/varuna_final_work/generate_datasets.py` creates all six datasets; run it to regenerate them.
 
 ## Shared setup
 - Features: `x1`, `x2` only (ignore `sample_id`). No bias term.
@@ -80,8 +80,8 @@ TASKS.md     tasks, deadlines and rubric checklist
 ## Final deliverables
 | What | File |
 |---|---|
-| Final presentation deck (12 slides) | [`slides/Group7_Final_slides.pptx`](slides/Group7_Final_slides.pptx) |
-| Final report (double column, 5 pages plus references) | [`report/Group7_Report.docx`](report/Group7_Report.docx) |
+| Final presentation deck (12 slides) | [`slides/Group 7.pptx`](slides/Group%207.pptx) · PDF: [`slides/Group 7_slides.pdf`](slides/Group%207_slides.pdf) |
+| Final report (double column, 5 pages plus references) | [`report/Group 7.docx`](report/Group%207.docx) · PDF: [`report/Group 7.pdf`](report/Group%207.pdf) |
 | Checked results (all six κ) | [`notebooks/jyoti_final_work/jyoti_results_six_kappa.csv`](notebooks/jyoti_final_work/jyoti_results_six_kappa.csv) |
 
 ## Who did what
