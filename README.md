@@ -12,7 +12,7 @@ How does the condition number κ of the loss, the ratio of its steepest to its f
 **Domain:** Optimization for machine learning: how training algorithms behave when the loss surface is badly conditioned.
 
 ## Why it matters
-A larger κ means a narrower valley: the valley is √κ times longer than it is wide. A step size that is safe for the steep walls is tiny along the flat floor, so GD needs many updates. L-BFGS learns the curvature from its recent moves and rescales the flat direction, so it needs far fewer.
+A larger κ means a narrower valley: the valley is √κ times longer than it is wide. A step size that is safe for the steep walls is tiny along the flat floor, so GD needs many updates. L-BFGS estimates the curvature from its recent moves and rescales the flat direction, so it needs far fewer. (It approximates the inverse curvature; it never computes the Hessian directly.)
 
 ## What we did
 - Six noise-free synthetic regression datasets, 200 rows each, with κ = 1, 3, 10, 30, 100 and 300. Only κ changes between datasets.
@@ -35,6 +35,7 @@ Main comparison measure (full-gradient evaluations). SGD values are mean ± stan
 - At κ = 100, batch-16 SGD takes 42.6 epochs, or 86.2 full-gradient units including its stopping checks.
 - Batch-200 SGD is full-batch GD with a tuned step: its 517 updates vs GD's 746 at κ = 100 come from the step size (1.9 vs 1.9802), not from sampling.
 - L-BFGS needs 5 iterations at every κ ≥ 30.
+- **Checked:** Sanjana independently reran all 30 method–κ rows and all 60 SGD reporting runs at the saved rates and seeds. Every row matched, and all runs met the stopping tolerance. The learning-rate tuning grid was not rerun.
 
 **Answer to the goal:** a stretched valley slows GD and SGD a lot, while L-BFGS copes much better because it uses curvature.
 
@@ -79,17 +80,18 @@ TASKS.md     tasks, deadlines and rubric checklist
 ## Final deliverables
 | What | File |
 |---|---|
-| Final presentation deck (12 slides) | `slides/Group7_Final_slides.pptx` |
-| Final report (5 pages, double column) | `report/Group7_Report.docx` |
+| Final presentation deck (12 slides) | [`slides/Group7_Final_slides.pptx`](slides/Group7_Final_slides.pptx) |
+| Final report (double column, 5 pages plus references) | [`report/Group7_Report.docx`](report/Group7_Report.docx) |
+| Checked results (all six κ) | [`notebooks/jyoti_final_work/jyoti_results_six_kappa.csv`](notebooks/jyoti_final_work/jyoti_results_six_kappa.csv) |
 
 ## Who did what
 | Person | Part |
 |---|---|
-| Priya | Slides 1–3 (intro, goal, problem, κ pictures), report introduction and abstract, README, merging |
+| Priya | Slides 1–3 (intro, goal, problem, κ pictures), report introduction and abstract, README, merging pull requests and uploading the final files |
 | Varuna | Slides 4–5 (κ and valley shape, data and metrics), datasets for κ = 3, 30, 300, methods |
 | Saranya | Slides 6 and 8 (related work and gap, how L-BFGS uses curvature), related-works section, L-BFGS path data |
 | Jyoti Priya | Slides 7 and 9 (why GD slows, our approach), GD, SGD and L-BFGS runs, methods |
-| Sanjana | Slides 10–11 (results, conclusion), results and conclusions section, check table, timing |
+| Sanjana | Slides 10–11 (results, conclusion), results and conclusions section, independent check of all results, timing |
 
 ## How to add your work (GitHub Desktop)
 1. Click **Fetch origin**, then **Pull origin** to get the latest changes.
@@ -111,7 +113,7 @@ If you see **"Newer commits on remote"**: click **Fetch**, then **Pull origin**,
 - Edit only your own files.
 - Never change files in `data/`.
 - Run all cells before pushing a notebook so the outputs are saved.
-- Label any number that has not been checked as "preliminary".
+- Label any number that has not been checked as "preliminary". (All final results have been checked.)
 
 ## Acknowledgments
-We used Claude, an AI assistant made by Anthropic, to help write parts of our code (the dataset generator and plotting scripts), check calculations, and edit our report and slides. The team designed the study, ran the experiments and checked all results.
+We used Claude, an AI assistant made by Anthropic, to help with parts of our code, check calculations, and edit our report and slides. The team designed the study, ran the experiments and checked all results.
