@@ -1,4 +1,4 @@
-# group7-optimizers
+# Group 7- Optimizers
 **Why training slows down on narrow loss valleys: GD, SGD and L-BFGS on controlled ill-conditioned regression (DATA 220)**
 
 **Team (Group 7):** Priya, Saranya, Varuna, Jyoti Priya, Sanjana
