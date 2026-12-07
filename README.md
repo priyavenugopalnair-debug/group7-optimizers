@@ -2,6 +2,7 @@
 **Why training slows down on narrow loss valleys: GD, SGD and L-BFGS on controlled ill-conditioned regression (DATA 220)**
 
 **Team (Group 7):** Priya, Saranya, Varuna, Jyoti Priya, Sanjana
+
 **Mid-term presentation:** Nov 2, 2026 | **Final presentation:** Mon Dec 7, 2026 (max 10 minutes)
 
 ## Research question
